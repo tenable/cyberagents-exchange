@@ -2,12 +2,12 @@
 name: "GORR (Game Over Risk Reduction)"
 author: "rafansmpj"
 github_url: "https://github.com/rafansmpj/GORR"
-description: "30-day phased plan and ticket tracker to cut the Tenable One Exposure Score with verified Quick Wins."
+description: "30-day phased Quick Wins plan to cut the Tenable One Exposure Score, with a tracker that verifies fixes."
 license: "MIT"
 tier: "contributed"
-tags: ["tenable-one", "exposure-management", "quick-wins", "remediation-tracking", "exposure-score", "executive-dashboard", "vulnerability-prioritization"]
-domains: ["vulnerability-management", "governance-risk-compliance"]
-integrations: ["Tenable", "Tenable Hexa AI MCP"]
+tags: ["tenable-one", "exposure-score", "quick-wins", "remediation-roadmap", "remediation-tracking", "executive-dashboard", "mssp"]
+domains: ["vulnerability-management"]
+integrations: ["Tenable", "Tenable Hexa AI MCP", "Anthropic"]
 date_added: 2026-11-23
 contribution_agreement_date: 2026-11-23T16:08:38Z
 works_with_tenable_hexa_mcp: true
@@ -15,18 +15,18 @@ compatible_platforms: ["Claude Code", "Claude Desktop"]
 invocation: "/gorr"
 ---
 
-GORR builds an interactive executive dashboard that shows which vulnerabilities to close, in which order and by which date, to cut the Tenable One Exposure Score across N cumulative phases (2–6, default 4: 10-20-30-40%) inside a 30-day cycle. It ships a CSV/JSON ticket tracker that is re-imported on later runs to verify what was really fixed.
+GORR (Game Over Risk Reduction) is a Claude skill that works with the Tenable Hexa AI MCP to build a 30-day plan for cutting the Tenable One Exposure Score in cumulative phases of Quick Wins, plus a ticket tracker that proves what actually closed. Audience: C-Level, Board, CISO, remediation teams and MSSP partners.
 
 ## What it does
 
-- Targets the official Exposure Score from the Tenable One Exposure View API (an uploaded JSON or a fresh pull with the bundled collector), with the computed score as a cross-check.
-- Models how each module moves the Global score, Identity Exposure IoEs included.
-- Ranks Quick Wins by projected score drop per unit of effort, with Crown Jewel and attack path chokepoint bonuses, keyed on real Tenable plugin IDs.
-- Takes the owner of each asset from its Tenable tag, re-read on every run.
-- Tracks tickets (owner, ticket #, assignee, status) and, on follow-up runs, shows what is fixed, still open, reopened, new or overdue.
-- Flags carry-over from past-due phases with its impact on each phase target and a recovery plan.
-- Delivers a gauge, phase cards, progression chart, per-asset, per-plugin, per-owner and carry-over views, peer benchmark and a board-ready summary, in English or Portuguese.
+- Targets the official Exposure Score from the Tenable One Exposure View API (an uploaded file or a fresh pull with the bundled local collector), and models how each module, Identity Exposure included, moves the Global score.
+- Splits remediation into 2–6 cumulative phases (default 4: 10% → 20% → 30% → 40%) delivered within 30 days.
+- Ranks Quick Wins by projected score drop per unit of effort, with Crown Jewel and attack path chokepoint bonuses, keyed on real Tenable plugin and asset data.
+- Assigns owners from each asset's Tenable tag and writes a CSV/JSON tracker (one row per plugin × asset) for ticket number, assignee and status.
+- On follow-up runs, re-verifies every tracked item in Tenable and flags carry-over from missed phases with a recovery plan.
+- Produces a standalone HTML dashboard (English or Portuguese): score gauge, 30-day timeline, phase cards, per-asset, per-plugin and per-owner views, peer benchmark and board summary.
+- Read-only: it never creates tickets or changes anything in Tenable.
 
 ## How it works
 
-The skill reads findings, assets, tags, Crown Jewels and attack paths through the Tenable Hexa AI MCP. It reproduces Tenable's scoring structure (VPR-band severity drives each asset's AES, and the Exposure Score is the average AES), calibrates it against the official score, and greedily assembles the actions that remove the most score points for the least effort into dated phases. Tracker merges are deterministic (`scripts/tracker.py`). The skill is read-only toward Tenable: tickets live in the tracker the team maintains.
+GORR asks all of its questions up front, then pulls findings, assets, tags, Crown Jewels and attack path data through the Tenable Hexa AI MCP. Deterministic Python helpers (`scripts/gorr_phases.py`, `scripts/tracker.py`) build the phases and merge the tracker. Scale mode plans and tracks 200k+ asset and MSSP tenants through the MCP alone, using exact counts and sampled AES evidence. The optional collector script calls only `cloud.tenable.com` from your own machine, with API keys read from environment variables. Without a working MCP connection, GORR shows a watermarked demo dashboard.
