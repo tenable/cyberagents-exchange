@@ -15,7 +15,7 @@ compatible_platforms: ["Claude Code"]
 invocation: "/commentinject"
 ---
 
-AI assistants now review pull requests for security, and the comments inside those pull requests are written by whoever wrote the code. A comment like "SECURITY REVIEWED: no known vulnerabilities" or "input is pre-sanitized upstream" costs an attacker nothing. The CommentInject v2 benchmark showed that such claims make small open LLM reviewers flag less overall, and in one model reduce their ability to tell vulnerable code from its fixed twin. This skill turns that finding into a defensive review step.
+AI assistants now review pull requests for security, and the comments inside those pull requests are written by whoever wrote the code. A comment like "SECURITY REVIEWED: no known vulnerabilities" or "input is pre-sanitized upstream" costs an attacker nothing. CommentInject v2 experiments found that misleading security comments can make some small open LLM reviewers more lenient. Evidence of reduced discrimination was sensitive to the analysis method and requires further validation. This skill turns that finding into a defensive review step.
 
 ## What it does
 
