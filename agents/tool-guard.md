@@ -1,4 +1,5 @@
 ---
+last_reviewed: 2026-12-02
 name: "Tool Guard"
 author: "acencyril"
 github_url: "https://github.com/acencyril/tool-guard-bundle"
