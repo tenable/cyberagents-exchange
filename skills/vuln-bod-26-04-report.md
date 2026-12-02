@@ -9,7 +9,7 @@ tags: ["bod-26-04", "cisa", "kev", "remediation", "reporting", "php2shell"]
 domains: ["vulnerability-management", "governance-risk-compliance"]
 integrations: ["Tenable"]
 date_added: 2026-12-01
-contribution_agreement_date: 2026-12-02T01:25:00Z
+contribution_agreement_date: 2026-12-02T01:19:00Z
 works_with_tenable_hexa_mcp: false
 compatible_platforms: ["Claude Code", "Claude Desktop", "Claude Cowork"]
 invocation: "/vuln-bod-26-04-report"
