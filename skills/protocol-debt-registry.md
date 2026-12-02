@@ -1,4 +1,5 @@
 ---
+last_reviewed: 2026-12-02
 name: "Protocol Debt Registry"
 author: "Juan Downey (maclockdown)"
 github_url: "https://github.com/maclockdown/protocol-debt-registry"
