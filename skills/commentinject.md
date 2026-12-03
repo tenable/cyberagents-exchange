@@ -1,4 +1,5 @@
 ---
+last_reviewed: 2026-12-03
 name: "CommentInject: Comment-Robust AI Security Review"
 author: "sunny-chokshi"
 github_url: "https://github.com/sunny-chokshi/commentinject-skill"
