@@ -15,7 +15,7 @@ compatible_platforms: ["Claude Code", "Claude Desktop"]
 invocation: "/gorr"
 ---
 
-GORR (Game Over Risk Reduction) is a Claude skill that works with the Tenable Hexa AI MCP to build a 30-day plan for cutting the Tenable One Exposure Score in cumulative phases of Quick Wins, plus a ticket tracker that proves what actually closed. Audience: C-Level, Board, CISO, remediation teams and MSSP partners.
+GORR (Game Over Risk Reduction) is a Claude skill for Claude Desktop and Claude Code that works with the Tenable Hexa AI MCP to build a 30-day plan for cutting the Tenable One Exposure Score in cumulative phases of Quick Wins, plus a ticket tracker that proves what actually closed. Audience: C-Level, Board, CISO, remediation teams and MSSP partners.
 
 ## What it does
 
@@ -29,4 +29,4 @@ GORR (Game Over Risk Reduction) is a Claude skill that works with the Tenable He
 
 ## How it works
 
-GORR asks all of its questions up front, then pulls findings, assets, tags, Crown Jewels and attack path data through the Tenable Hexa AI MCP. Deterministic Python helpers (`scripts/gorr_phases.py`, `scripts/tracker.py`) build the phases and merge the tracker. Scale mode plans and tracks 200k+ asset and MSSP tenants through the MCP alone, using exact counts and sampled AES evidence. The optional collector script calls only `cloud.tenable.com` from your own machine, with API keys read from environment variables. Without a working MCP connection, GORR shows a watermarked demo dashboard.
+GORR asks all of its questions up front, then pulls findings, assets, tags, Crown Jewels and attack path data through the Tenable Hexa AI MCP. Deterministic Python helpers (`scripts/gorr_phases.py`, `scripts/tracker.py`) build the phases and merge the tracker. Scale mode plans and tracks 200k+ asset and MSSP tenants through the MCP alone, using exact counts and sampled AES evidence. The optional collector script calls only `cloud.tenable.com` from your own machine, with API keys read from the `TIO_ACCESS_KEY` / `TIO_SECRET_KEY` environment variables or a local `tenable_keys.txt`, never from chat. Without a working MCP connection, GORR shows a watermarked demo dashboard.
