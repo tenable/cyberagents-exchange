@@ -6,13 +6,13 @@ description: "A runnable method for continuous improvement of work already in pr
 license: "MIT"
 tier: "contributed"
 tags: ["agent-governance", "verification", "audit-trail", "long-running-work"]
-domains: ["ai-security", "governance-risk-compliance"]
+domains: ["governance-risk-compliance"]
 integrations: []
 date_added: 2026-11-25
 contribution_agreement_date: 2026-11-25T22:04:48Z
 works_with_tenable_hexa_mcp: false
 compatible_platforms: ["Claude Code"]
-invocation: "quiet-climb"
+invocation: "the-quiet-climb"
 ---
 
 The Quiet Climb turns an existing project into an automatic,
@@ -53,7 +53,4 @@ never invented.
 
 In the worked example in the skill, a draft report climbs
 from 87 to 91 across three recorded iterations and is
-delivered verified, stronger, and on time. In production
-the same method has carried a seventy-experiment
-smart-contract program and a portfolio of competition
-entries to their deadlines.
+delivered verified, stronger, and on time.
