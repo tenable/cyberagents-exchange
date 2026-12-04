@@ -45,6 +45,7 @@ class Entry(BaseModel):
             "Qualys",
             "Rapid7",
             "Recorded Future",
+            "SecTestAi",
             "SentinelOne",
             "ServiceNow",
             "Snyk",
