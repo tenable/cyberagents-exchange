@@ -1,4 +1,5 @@
 ---
+last_reviewed: 2026-12-08
 name: "Log4Shell Tenable Skill"
 author: "securibee"
 github_url: "https://github.com/securibee/log4shell-tenable-skill"
@@ -11,6 +12,7 @@ integrations: ["Tenable", "Tenable Hexa AI MCP"]
 date_added: 2026-12-08
 contribution_agreement_date: 2026-12-08T18:14:22Z
 works_with_tenable_hexa_mcp: true
+cta: "T1"
 compatible_platforms: ["Claude Code"]
 invocation: "/log4shell-tenable"
 ---
