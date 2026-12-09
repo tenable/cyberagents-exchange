@@ -9,7 +9,7 @@ tags: ["incident-response", "microsoft-365", "entra-id", "account-compromise", "
 domains: ["security-operations", "identity-access"]
 integrations: ["Microsoft Sentinel"]
 date_added: 2026-12-09
-contribution_agreement_date: null
+contribution_agreement_date: "2026-12-09T18:12:062"
 works_with_tenable_hexa_mcp: false
 compatible_platforms: ["Claude Code", "Codex"]
 invocation: "/identitytrace-m365-investigator"
