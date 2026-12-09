@@ -1,4 +1,5 @@
 ---
+last_reviewed: 2026-12-09
 name: "IdentityTrace | Microsoft 365 Compromise Investigator"
 author: "tnucoder"
 github_url: "https://github.com/tnucoder/identitytrace-M365-investigator"
