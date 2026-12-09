@@ -19,7 +19,7 @@ A read-only agent for certificate lifecycle management (CLM) owners. It uses the
 - Pulls certificate details (plugin 10863), post-quantum key-exchange status (277653 / 277650), TLS versions (56984) and OpenSSL detections from the Tenable One Inventory API, and parses each certificate's PEM.
 - Scores every TLS endpoint (asset + port) on CA type (public, private, vendor default, self-signed), whether renewal looks automated, platform PQC readiness and certificate problems (expired, RSA < 2048, SHA-1/MD5).
 - Assigns a risk level (P1 Critical to P4 Low) and a horizon (quick win, long term, verify first), with a recommended action for each endpoint.
-- Exports a prioritized Excel workbook (Summary, Priorities, Quick wins, Long term, Method) and a CSV, or answers plain-English questions through a Claude tool-use loop with five read-only tools.
+- Exports a prioritized Excel workbook and a CSV, or answers plain-English questions through a Claude tool-use loop with five read-only tools. The workbook has a Summary, every endpoint by priority, Quick wins and Long term lists, the scoring rules, and a Quick-win plan: each type of fix (replace weak or expired certs, move self-signed and vendor-default certs to the enterprise CA, automate renewal, retire TLS 1.0/1.1, turn on TLS 1.3 and hybrid PQC key exchange) with live endpoint counts, step-by-step instructions and how to verify the fix.
 
 ## How it works
 
