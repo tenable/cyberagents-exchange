@@ -1,4 +1,5 @@
 ---
+last_reviewed: 2026-12-09
 name: "PKI Readiness Agent"
 author: "Cr0si0n"
 github_url: "https://github.com/Cr0si0n/PKI_Automation_and_Quantum_check"
