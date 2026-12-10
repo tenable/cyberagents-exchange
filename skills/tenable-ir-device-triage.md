@@ -20,7 +20,7 @@ Tenable IR Device Triage is a read-only skill that helps incident responders tri
 
 - Pulls open Critical/High findings for a given asset from Tenable One inventory
 - Enumerates concrete remediation steps from each finding’s solution
-- Creates a living remediation tracker (JSON + Markdown) with status, VPR, CVEs, and available patch references
+- Creates a snapshot remediation tracker (JSON + Markdown) with status, VPR, CVEs, and available patch references
 - Identifies available patches (KB numbers or update guidance)
 - Generates a starter NIST SP 800-61r3–aligned incident response report draft
 
