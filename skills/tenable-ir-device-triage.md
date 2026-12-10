@@ -1,4 +1,5 @@
 ---
+last_reviewed: 2026-12-10
 name: "Tenable IR Device Triage"
 author: "TalosTheKing"
 github_url: "https://github.com/TalosTheKing/tenable-ir-device-triage"
