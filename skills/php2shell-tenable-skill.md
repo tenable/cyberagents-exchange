@@ -1,11 +1,13 @@
 ---
-last_reviewed: 2026-10-22
+last_reviewed: 2026-11-17
 name: "PHP2Shell Tenable Skill"
 author: "securibee"
 github_url: "https://github.com/securibee/php2shell-tenable-skill"
 description: "Reports PHP2Shell (CVE-2026-109618, CVE-2026-109619) exposure from Tenable data via Hexa AI MCP as HTML, PDF and CSV."
 license: "MIT"
-tier: "contributed"
+tier: "vetted"
+vetted_on: 2026-11-17
+vetted_commit_sha: "f3b20687f2824a258f86353cd1082fbcbbb282e5"
 tags: ["php2shell", "php", "rce", "cve-2026-109618", "cve-2026-109619", "exposure-report", "web-app-scanning"]
 domains: ["vulnerability-management"]
 integrations: ["Tenable", "Tenable Hexa AI MCP"]
