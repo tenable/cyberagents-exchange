@@ -72,12 +72,16 @@ See the [Contribute page](https://exchange.tenable.com/contributing/) for a walk
 
 ## Show It Off
 
-Once your listing goes live, add this badge to your README to showcase your contribution.
+Once your listing goes live, add the Exchange badge to your README to showcase your contribution. It links to your listing's page on the Exchange and reads **Listed**. If your listing is vetted, it changes to **Vetted** by itself, and back again if that status is ever removed, so you never have to edit it.
 
-[![Listed on CyberAgents Exchange](https://img.shields.io/badge/CyberAgents%20Exchange-Listed-E7FF00?style=flat-square&labelColor=1E2426)](https://exchange.tenable.com/)
+This is the badge on the Exchange's own Submit skill:
+
+[![CyberAgents Exchange](https://img.shields.io/endpoint?url=https%3A%2F%2Fexchange.tenable.com%2Fapi%2Fskills%2Fcyberagents-exchange-submit%2Fbadge.json&style=flat-square)](https://exchange.tenable.com/skills/cyberagents-exchange-submit/)
+
+To add yours, copy this and replace `<type>` with `agents`, `skills`, `mcp-servers` or `playbooks`, and `<slug>` with the last part of your listing page's URL (`exchange.tenable.com/<type>/<slug>`). The exact snippet for your listing is also in its JSON record, `exchange.tenable.com/api/<type>/<slug>.json`, as `badge_markdown`.
 
 ```markdown
-[![Listed on CyberAgents Exchange](https://img.shields.io/badge/CyberAgents%20Exchange-Listed-E7FF00?style=flat-square&labelColor=1E2426)](https://exchange.tenable.com/)
+[![CyberAgents Exchange](https://img.shields.io/endpoint?url=https%3A%2F%2Fexchange.tenable.com%2Fapi%2F<type>%2F<slug>%2Fbadge.json&style=flat-square)](https://exchange.tenable.com/<type>/<slug>/)
 ```
 
 Also, every contributor gets a profile page at `exchange.tenable.com/contributors/<your-github-handle>`!
@@ -86,7 +90,7 @@ Also, every contributor gets a profile page at `exchange.tenable.com/contributor
 <summary>HTML variant</summary>
 
 ```html
-<a href="https://exchange.tenable.com/"><img src="https://img.shields.io/badge/CyberAgents%20Exchange-Listed-E7FF00?style=flat-square&labelColor=1E2426" alt="Listed on CyberAgents Exchange"></a>
+<a href="https://exchange.tenable.com/<type>/<slug>/"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fexchange.tenable.com%2Fapi%2F<type>%2F<slug>%2Fbadge.json&style=flat-square" alt="CyberAgents Exchange"></a>
 ```
 
 </details>
