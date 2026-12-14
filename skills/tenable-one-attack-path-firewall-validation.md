@@ -1,4 +1,5 @@
 ---
+last_reviewed: 2026-12-14
 name: "Tenable One Attack Path Firewall Validation"
 author: "arnzg"
 github_url: "https://github.com/arnzg/tenable-attack-path-firewall"
