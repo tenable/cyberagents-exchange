@@ -1,4 +1,5 @@
 ---
+last_reviewed: 2026-12-14
 name: "Vulnerability Exposure and BOD 26-04 Report"
 author: "jeremiahbatac"
 github_url: "https://github.com/jeremiahbatac/vuln-bod-26-04-report"
