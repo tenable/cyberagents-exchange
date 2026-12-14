@@ -1,4 +1,5 @@
 ---
+last_reviewed: 2026-12-14
 playbook_type: "standard"
 name: "Illumination Playbook"
 author: "smjennings"
