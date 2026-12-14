@@ -1,4 +1,5 @@
 ---
+last_reviewed: 2026-12-14
 name: "The Quiet Climb"
 author: "1OF1Research"
 github_url: "https://github.com/1OF1Research/the-quiet-climb"
