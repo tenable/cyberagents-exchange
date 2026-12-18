@@ -272,10 +272,10 @@ All pull requests are merged using **squash and merge** — the entire PR is com
 
 ### Add the Badge
 
-Once your listing is merged, add the "Listed on CyberAgents Exchange" badge to your own README — see [Show It Off](README.md#show-it-off) for the pitch and the profile page link.
+Once your listing is merged, add the CyberAgents Exchange badge to your own README. It links to your listing's page and changes from **Listed** to **Vetted** by itself if your listing is vetted. Replace `<type>` with `agents`, `skills`, `mcp-servers` or `playbooks`, and `<slug>` with your listing's slug. See [Show It Off](README.md#show-it-off) for an example, where to find your exact snippet, and the profile page link.
 
 ```markdown
-[![Listed on CyberAgents Exchange](https://img.shields.io/badge/CyberAgents%20Exchange-Listed-E7FF00?style=flat-square&labelColor=1E2426)](https://exchange.tenable.com/)
+[![CyberAgents Exchange](https://img.shields.io/endpoint?url=https%3A%2F%2Fexchange.tenable.com%2Fapi%2F<type>%2F<slug>%2Fbadge.json&style=flat-square)](https://exchange.tenable.com/<type>/<slug>/)
 ```
 
 ## Things That Will Get Your Submission Rejected
