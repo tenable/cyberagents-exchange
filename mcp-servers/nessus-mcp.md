@@ -1,4 +1,5 @@
 ---
+last_reviewed: 2026-12-18
 name: "Nessus MCP"
 author: "Lance Duvall"
 github_url: "https://github.com/lanz/nessus-mcp"
