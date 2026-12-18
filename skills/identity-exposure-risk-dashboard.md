@@ -1,4 +1,5 @@
 ---
+last_reviewed: 2026-12-18
 name: "Identity Exposure Risk Dashboard"
 author: "rafansmpj"
 github_url: "https://github.com/rafansmpj/Identity_Exposure_Risk_Dashboard"
@@ -11,6 +12,7 @@ integrations: ["Tenable", "Tenable Hexa AI MCP", "Anthropic"]
 date_added: 2026-12-10
 contribution_agreement_date: 2026-12-10T18:17:23Z
 works_with_tenable_hexa_mcp: true
+cta: "T1"
 compatible_platforms: ["Claude Code", "Claude Desktop"]
 invocation: "/tenable-identity-exposure-dashboard"
 ---
