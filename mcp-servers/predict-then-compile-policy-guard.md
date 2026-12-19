@@ -53,7 +53,7 @@ Register it in your MCP host as a stdio server with the command `predict-then-co
 
 ## Usage
 
-Ask the agent to call `check_action` before any consequential tool call. Example record and results (from the repository's end-to-end check, output saved in `demo-run.txt`):
+Ask the agent to call `check_action` before any consequential tool call. Example record and results (from the repository's end-to-end check, `examples/mcp-server/demo_client.py`, output saved in `examples/run-logs/demo-run.txt`):
 
 ```text
 record: risk_severity=5, risk_domains=["Financial / Assets"], risk_drivers=["Risky Requested Outcome"]
@@ -64,7 +64,7 @@ risk_severity=9        -> proceed=false, error: invalid risk record, treat as do
 
 ## Reliability
 
-Same input, same result: 10,000 repeated decisions on one record under the bundled policy produced a single distinct output (including the rationale text), about 11 microseconds each in-process on Python 3.13 (measured on the author's machine, script output in `bench.txt`). Invalid input and invalid policy files raise errors that name the problem; they are not silently defaulted.
+Same input, same result: 10,000 repeated decisions on one record under the bundled policy produced a single distinct output, including the rationale text. The script is `examples/mcp-server/bench_decisions.py`, and its output is in `examples/run-logs/bench.txt`. Invalid input and invalid policy files raise errors that name the problem; they are not silently defaulted.
 
 ## Outbound data flows
 
