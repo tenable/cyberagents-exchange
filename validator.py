@@ -29,6 +29,7 @@ class Entry(BaseModel):
             "Check Point",
             "Cisco",
             "CrowdStrike",
+            "Datadog",
             "Firebase",
             "Fortinet",
             "GCP",
