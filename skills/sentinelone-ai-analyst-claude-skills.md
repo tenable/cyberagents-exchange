@@ -3,7 +3,7 @@ last_reviewed: 2026-07-30
 name: "SentinelOne AI Analyst: Claude Skills"
 author: "Sentinel-One"
 github_url: "https://github.com/Sentinel-One/ai-siem/tree/main/plugins/s1-secops-skills"
-description: "A full-stack AI SOC analyst for SentinelOne: seven Claude skills, three bundled MCP servers, and an operating persona (CLAUDE.md) that hunt threats, triage alerts, author detections/dashboards/parsers, and build Hyperautomation workflows from natural language."
+description: "A full-stack AI SOC analyst for SentinelOne: ten skills including the new detection-lab, one MCP server, support for Claude, Microsoft Copilot and AWS Quick, self-hosting on AWS, Azure or Google Cloud, and tamper-evident audit logs."
 license: "AGPL-3.0"
 tier: "contributed"
 partner_contribution: true
@@ -11,26 +11,32 @@ tags: ["sentinelone", "soc", "threat-hunting", "powerquery", "singularity-data-l
 domains: ["security-operations"]
 integrations: ["SentinelOne"]
 date_added: 2026-07-09
-contribution_agreement_date: 2026-07-30T00:00:00Z
-compatible_platforms: ["Claude Code", "Claude Desktop", "Claude Cowork", "Windsurf"]
-invocation: "No slash command. Install the plugin (or point Claude Code/Cowork at the CLAUDE.md persona) and describe what you want in natural language — the matching skill (mgmt-console-api, powerquery, sdl-api, sdl-dashboard, sdl-log-parser, hyperautomation, or the sdl-solutions orchestrator) is invoked automatically."
+contribution_agreement_date: 2026-12-25T00:00:00Z
+compatible_platforms: ["Claude Code", "Claude Desktop", "Claude Cowork", "GitHub Copilot", "Windsurf"]
+invocation: "No slash command. Install the plugin (or point Claude Code/Cowork at the CLAUDE.md persona) and describe what you want in natural language — the matching skill (mgmt-console-api, powerquery, sdl-api, sdl-dashboard, sdl-log-parser, hyperautomation, sdl-solutions, soc-investigator, threat-hunter, or detection-lab) is invoked automatically."
 ---
 
-This bundle turns Claude into a Principal SOC Analyst for SentinelOne's Singularity Platform. `CLAUDE.md` sets the operating persona and session protocol; seven primitive `SKILL.md` skills encode confirmed API schemas and workflows for PowerQuery, dashboards, log parsers, Hyperautomation, the SDL API, and the Management Console; an `sdl-solutions` umbrella skill orchestrates the primitives for whole-solution requests (e.g., onboarding a new log source end to end). The skills reach live SentinelOne APIs through three MCP servers: `s1-secops-mcp` (bundled in this same repository — see the separate MCP server listing), `purple-mcp` (SentinelOne's Purple AI / alerts / vulnerabilities MCP), and a third-party threat-intel MCP (VirusTotal by default) for IOC enrichment.
+This bundle turns Claude into a Principal SOC Analyst for SentinelOne's Singularity Platform. `CLAUDE.md` sets the operating persona and session protocol. Ten skills encode confirmed API behaviour, field schemas and working methods. They reach the tenant through one MCP server, `s1-secops-mcp` (bundled in the same repository, see the separate MCP server listing), which includes Purple AI, VirusTotal and Shodan tools. It is read-only by default.
+
+## Highlights
+
+- **New skill: detection-lab** — designs one detection from the tenant's real fields, proves it fires with a real alert before it goes live, and tunes it on evidence.
+- **Multiple clients** — Claude Desktop and Cowork, Claude Code, GitHub Copilot CLI, VS Code with GitHub Copilot, Microsoft Copilot Studio and AWS Quick, plus any client that connects to the remote edition over the network.
+- **Self-hosted on three clouds** — deploy kits for AWS, Azure and Google Cloud, or run the remote edition on your own machine or behind your own reverse proxy.
+- **Audit logs** — the remote (HTTP) edition records what callers ask it to do as hash-chained, tamper-evident OCSF records, sent to standard output and, by default, to SentinelOne AI SIEM. Names, e-mail addresses and IP addresses are not recorded by default.
 
 ## What it does
 
-- **Threat hunting and investigation** — writes and runs PowerQuery from natural-language questions, summarizes findings.
-- **Alert and threat management** — lists, triages, notes, and updates status on UAM alerts and threats via the Management Console.
-- **Dashboard authoring** — generates deployment-ready SDL dashboard JSON from a plain-English panel description.
-- **Log parser authoring** — writes and validates SDL parsers with OCSF field mapping from a pasted raw log sample.
-- **Automation/response** — generates Hyperautomation workflow JSON from a natural-language playbook description.
-- **Behavioral baselining and anomaly detection** — a source-agnostic pipeline (`mgmt-console-api/scripts/baseline_anomaly.py`) that builds day-of-week-stratified statistical baselines per (principal, action) on any ingested log source and surfaces spike/drop/silent/new-behavior anomalies.
-- **SOC reporting** — generates structured `.docx` SOC investigation reports (executive summary, IOC table, MITRE mapping, root cause, recommendations).
-- **Whole-solution deployment (`sdl-solutions`)** — onboards a raw log source end to end (OCSF parser, asset enrichment, dashboard, MITRE-mapped detections, response workflow) from one prompt.
+- **Alert investigation** — works an alert or case to a verdict with threat-intel enrichment, cross-source correlation, MITRE ATT&CK mapping and a report.
+- **Threat hunting** — hunts across every connected source, with or without an alert, including the tenant's exploited and KEV-listed CVEs.
+- **Detection engineering** — builds a detection, proves it fires, tunes it on evidence and manages rule libraries from Git.
+- **Dashboards and parsers** — generates SDL dashboards and OCSF log parsers, and validates them against the tenant.
+- **Response automation** — builds Hyperautomation workflows from a sentence, including human approval steps.
+- **Anomaly detection** — baselines behaviour per user, host or device and flags spikes, drops, silences and first-seen activity.
+- **Packaged solutions** — deploys 16 repeatable SDL solutions, such as data source onboarding, risk-based alerting and alert noise reduction.
 
 ## How it works
 
-`CLAUDE.md`, placed at the root of a Cowork project or read automatically by Claude Code, establishes an investigation protocol (mandatory threat-intel enrichment on every IOC, cross-source correlation, MITRE ATT&CK mapping) and decides which skill to invoke for a given request. Each primitive skill is a `SKILL.md` file containing procedural knowledge — confirmed field schemas and API call patterns validated against live tenants — so Claude doesn't guess field names. Skills call out to the three MCP servers listed above, which sit outside the Cowork sandbox proxy for direct API access. Distribution is via a `.plugin` bundle (installed through Cowork → Customize → Browse plugins) or a Docker image (`ghcr.io/pmoses-s1/s1-mcps`) that bundles all three MCP servers for a no-host-runtime install path.
+The persona decides what to do, and each `SKILL.md` carries the procedure and confirmed schemas so Claude doesn't guess field names. The MCP server runs on your machine and reads credentials from environment variables or the OS keychain. Install the plugin, then add the server with the one-line Docker installer described in the repository.
 
 **Note on license:** this listing inherits the ai-siem repository's AGPL-3.0 license. AGPL's network-use clause may be a consideration for a "install and point at a customer console" skill bundle — worth reviewing against your intended distribution model before submission.
