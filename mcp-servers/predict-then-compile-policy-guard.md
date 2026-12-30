@@ -1,4 +1,5 @@
 ---
+last_reviewed: 2026-12-30
 name: "Predict-then-Compile Policy Guard"
 author: "sudheervallandas"
 github_url: "https://github.com/sudheervallandas/predict-then-compile"
