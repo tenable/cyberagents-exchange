@@ -1,4 +1,5 @@
 ---
+last_reviewed: 2026-12-30
 name: "ARTEX x Tenable Offensive Exposure Dashboard"
 author: "rafansmpj"
 github_url: "https://github.com/rafansmpj/artex-tenable-exposure-dashboard"
