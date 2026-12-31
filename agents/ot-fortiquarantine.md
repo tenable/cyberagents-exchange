@@ -1,4 +1,5 @@
 ---
+last_reviewed: 2026-12-31
 name: "OT FortiQuarantine"
 author: "kuek7"
 github_url: "https://github.com/kuek7/ot-fortiquarantine"
