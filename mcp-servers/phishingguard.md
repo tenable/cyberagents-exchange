@@ -1,4 +1,5 @@
 ---
+last_reviewed: 2026-12-31
 name: "PhishingGuard"
 author: "cwort40"
 github_url: "https://github.com/cwort40/phishingguard-tenable"
